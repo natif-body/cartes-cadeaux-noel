@@ -95,6 +95,7 @@ a{color:inherit;text-decoration:none}
 .stats span{display:block;margin-top:5px;font-size:11.5px;color:var(--mute);line-height:1.2}
 </style>
 <section class="wrap hero">
+ <div class="hx">
   <span class="pill" style="justify-self:start">Cartes cadeaux</span>
   <h1>Offrez du sport <span class="red">à Noël.</span></h1>
   <p>Parce que vous êtes membre, vos cartes cadeaux sont <b>à prix réduit</b>. Faites plaisir à vos proches.</p>
@@ -103,6 +104,9 @@ a{color:inherit;text-decoration:none}
     <div><b>75 €</b><span>à partir de</span></div>
     <div><b>−150 €</b><span>jusqu'à</span></div>
   </div>
+  <a class="cta desk" href="#cartes">Choisir ma carte cadeau<i>↓</i></a>
+ </div>
+ <div class="stack desk" id="stack" aria-hidden="true"></div>
 </section>
 
 <style>
@@ -148,11 +152,12 @@ a{color:inherit;text-decoration:none}
 .tl{counter-reset:n}
 .tl small{display:block;color:var(--mute);font-size:13px}
 </style>
-<section class="wrap how">
+<div class="wrap duo">
+<section class="how">
   <span class="pill">Comment ça marche</span>
   <h2>Offert en <span class="red">3 étapes</span></h2>
   <ol class="tl">
-    <li><div>Choisissez la carte<small>Faites glisser et touchez « Offrir »</small></div></li>
+    <li><div>Choisissez la carte<small><span class="mob-t">Faites glisser et touchez « Offrir »</span><span class="desk-t">Cliquez sur « Offrir cette carte »</span></small></div></li>
     <li><div>Réglez en ligne<small>Avec votre compte adhérent, paiement sécurisé</small></div></li>
     <li><div>Récupérez-la à l'accueil<small>Prête à glisser sous le sapin</small></div></li>
   </ol>
@@ -166,7 +171,7 @@ a{color:inherit;text-decoration:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 footer{padding:36px 18px 0;text-align:center;color:#6f6a63;font-size:12px}
 </style>
-<section class="wrap ask">
+<section class="ask">
   <div class="box">
     <h2>Une question ?</h2>
     <p>Votre coach vous conseille au club, ou écrivez-nous.</p>
@@ -176,6 +181,7 @@ footer{padding:36px 18px 0;text-align:center;color:#6f6a63;font-size:12px}
     </div>
   </div>
 </section>
+</div>
 <footer>Natif Body · 155 route de Brignais, Saint-Genis-Laval</footer>
 
 <style>
@@ -192,6 +198,37 @@ footer{padding:36px 18px 0;text-align:center;color:#6f6a63;font-size:12px}
   <a class="cta" id="bbtn" href="https://sptg.eu/l/n3iflgea" target="_blank" rel="noopener"><span><b id="btxt">Offrir · 350 €</b><small id="bsub">Cercle privé · au lieu de 500 €</small></span><i>→</i></a>
 </div>
 
+<style>
+/* ===== ordinateur ===== */
+.desk{display:none!important}
+.desk-t{display:none}
+@media(min-width:900px){.desk-t{display:inline}.mob-t{display:none}}
+.hx{display:grid;gap:18px}
+@media(min-width:900px){
+  .desk{display:revert!important}
+  .wrap{padding:0 40px}
+  .nav{padding:16px 24px 0}.nav div{padding:10px 10px 10px 22px}.nav img{height:38px}
+  .hero{grid-template-columns:1.05fr 1fr;align-items:center;gap:56px;padding-top:72px;padding-bottom:20px}
+  .hx{gap:24px}
+  .hero h1{font-size:clamp(56px,6vw,80px)}
+  .hero p{font-size:18px}
+  .stats div{padding:16px 10px}.stats b{font-size:26px}.stats span{font-size:12.5px}
+  .hx .cta{display:flex!important;justify-self:start;min-width:320px;margin-top:6px}
+  .stack{position:relative;aspect-ratio:1/.8;width:100%;max-width:540px;justify-self:end}
+  .offers{padding:72px 0 0}
+  .offers::before{content:"Choisissez la carte à offrir";display:block;max-width:1120px;margin:0 auto 26px;padding:0 40px;box-sizing:border-box;font:800 36px/1.05 Archivo,sans-serif;font-stretch:108%;letter-spacing:-.02em}
+  .grid{padding:4px 40px 10px;gap:22px}
+  .card{padding:12px 12px 18px;transition:transform .3s,border-color .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-4px);border-color:#4a2c27;box-shadow:0 30px 60px -30px rgba(184,38,29,.5)}
+  .meta h3{font-size:24px}
+  .duo{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start;padding-top:80px}
+  .duo .how,.duo .ask{padding-top:0}
+  .duo .tl{max-width:none}
+  .duo .ask{padding-top:52px}
+  .box{max-width:none;padding:30px}
+  footer{padding-top:60px}
+}
+</style>
 <script>
 {
 const offers=[
@@ -201,7 +238,7 @@ const offers=[
 ];
 const eur=n=>n.toLocaleString("fr-FR")+" €";
 const kinds=["k-dark","k-cream","k-red"];
-const gift=(o,i)=>`<div class="gift ${kinds[i]}" aria-hidden="true"><div class="lines"></div><div class="grain"></div><div class="band"></div><svg class="bow" viewBox="0 0 120 86"><use href="#bow"/></svg><div class="emb"><i></i></div><div class="hd"><div class="lbl">Carte cadeau</div><span class="val">${eur(o.price)}</span></div><div class="ttl">${o.card}<small>${o.cardSub}</small></div><div class="xmas">Joyeux Noël</div><div class="glare"></div><div class="shine"></div></div>`;
+const gift=(o,i,x="")=>`<div class="gift ${kinds[i]} ${x}" aria-hidden="true"><div class="lines"></div><div class="grain"></div><div class="band"></div><svg class="bow" viewBox="0 0 120 86"><use href="#bow"/></svg><div class="emb"><i></i></div><div class="hd"><div class="lbl">Carte cadeau</div><span class="val">${eur(o.price)}</span></div><div class="ttl">${o.card}<small>${o.cardSub}</small></div><div class="xmas">Joyeux Noël</div><div class="glare"></div><div class="shine"></div></div>`;
 const grid=document.getElementById("grid"),chips=document.getElementById("chips"),dots=document.getElementById("dots");
 grid.innerHTML=offers.map((o,i)=>`<article class="card" data-i="${i}" aria-label="${o.name}, ${eur(o.price)} au lieu de ${eur(o.old)}">${gift(o,i)}
   <div class="meta"><h3>${o.name}</h3><p>${o.meta}</p></div>
@@ -209,6 +246,7 @@ grid.innerHTML=offers.map((o,i)=>`<article class="card" data-i="${i}" aria-label
   <a class="cta" href="${o.url}" target="_blank" rel="noopener">Offrir cette carte<i>→</i></a></article>`).join("");
 chips.innerHTML=offers.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${o.chip}</button>`).join("");
 dots.innerHTML=offers.map(()=>"<span></span>").join("");
+document.getElementById("stack").innerHTML=offers.map((o,i)=>gift(o,i,"s"+(i+1))).join("");
 const cards=[...grid.children],chipEls=[...chips.children],dotEls=[...dots.children];
 const bbtn=document.getElementById("bbtn"),btxt=document.getElementById("btxt"),bsub=document.getElementById("bsub");
 let cur=-1;
