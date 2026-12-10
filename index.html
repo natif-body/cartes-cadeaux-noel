@@ -172,8 +172,10 @@ a{color:inherit;text-decoration:none}
 footer{padding:36px 18px 0;text-align:center;color:#6f6a63;font-size:12px}
 </style>
 <section class="ask">
+  <span class="pill desk">Besoin d'aide</span>
+  <h2 class="desk">Une <span class="red">question</span> ?</h2>
   <div class="box">
-    <h2>Une question ?</h2>
+    <h2 class="mob-h">Une question ?</h2>
     <p>Votre coach vous conseille au club, ou écrivez-nous.</p>
     <div class="two">
       <a class="ghost" href="https://wa.me/33743103790?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20les%20cartes%20cadeaux%20de%20No%C3%ABl." target="_blank" rel="noopener">WhatsApp</a>
@@ -224,8 +226,13 @@ footer{padding:36px 18px 0;text-align:center;color:#6f6a63;font-size:12px}
   .duo{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start;padding-top:80px}
   .duo .how,.duo .ask{padding-top:0}
   .duo .tl{max-width:none}
-  .duo .ask{padding-top:52px}
-  .box{max-width:none;padding:30px}
+  .duo{align-items:stretch}
+  .duo .how,.duo .ask{display:flex;flex-direction:column;align-items:flex-start}
+  .duo .tl,.duo .box{width:100%}
+  .duo .box{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:none;padding:30px}
+  .duo .box p{margin-top:0}
+  .mob-h{display:none}
+  .pill.desk{display:inline-flex!important}
   footer{padding-top:60px}
 }
 </style>
